@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minijuegos Navideños</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <ul class="christmas-lights">
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-link">🎄 Inicio</a>
+        <a href="juegos.html" class="nav-link active">🎮 Minijuegos</a>
+        <a href="santa.html" class="nav-link">🎅 Ruta de Santa</a>
+    </nav>
+
+    <main class="card card-wide">
+        <header>
+            <h1>🎮 Minijuegos Navideños</h1>
+            <p class="subtitle">¡Aprende y diviértete jugando!</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchGame('memory', this)">🧠 Memoria Navideña</button>
+            <button class="tab-btn" onclick="switchGame('math', this)">➕ Sumas de Duendes</button>
+        </div>
+
+        <!-- JUEGO 1: MEMORIA -->
+        <section id="game-memory">
+            <div class="stats-bar">
+                <span>Movimientos: <strong id="moves-count">0</strong></span>
+                <span>Parejas: <strong id="pairs-count">0</strong> / 6</span>
+            </div>
+            <div id="memory-grid" class="memory-grid"></div>
+            <p id="memory-msg" class="wish-message"></p>
+            <button id="restart-memory" class="btn-festive" style="margin-top:15px;">🔄 Jugar de nuevo</button>
+        </section>
+
+        <!-- JUEGO 2: SUMAS VISUALES -->
+        <section id="game-math" class="hidden">
+            <div class="stats-bar">
+                <span>⭐ Estrellas ganadas: <strong id="math-score">0</strong></span>
+            </div>
+            <div class="math-box">
+                <p style="margin-bottom: 10px; font-size: 0.9rem;">Cuenta los objetos y elige el resultado correcto:</p>
+                <div id="math-visual" class="math-visual"></div>
+                <div id="math-question" class="math-question"></div>
+                <div id="math-options" class="math-options"></div>
+            </div>
+            <p id="math-feedback" class="wish-message"></p>
+        </section>
+    </main>
+
+    <script src="snow.js"></script>
+    <script src="juegos.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="celebration" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14384a"/>
+      <stop offset="1" stop-color="#32254f"/>
+    </linearGradient>
+    <linearGradient id="drink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe27a"/>
+      <stop offset="1" stop-color="#ff9b58"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" rx="18" fill="url(#celebration)"/>
+  <g fill="#ffd65a">
+    <path d="m51 31 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+    <path d="m267 43 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+    <circle cx="102" cy="36" r="3"/><circle cx="218" cy="31" r="3"/>
+    <circle cx="70" cy="143" r="2"/><circle cx="248" cy="145" r="2"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="4">
+    <path d="m84 14 11 18M145 19l-8 19M230 13l-7 19M40 105l17 8M283 97l-15 12" stroke="#f37e91"/>
+    <path d="m111 21-2 12M194 19l4 13M63 77l13-3M258 67l-13-4" stroke="#71e6dc"/>
+  </g>
+  <g stroke="#fff4dc" stroke-width="4" stroke-linejoin="round">
+    <path d="M77 65h64l-8 52c-2 13-13 22-25 22s-23-9-25-22z" fill="url(#drink)"/>
+    <path d="M179 65h64l-8 52c-2 13-13 22-25 22s-23-9-25-22z" fill="#71cbd0"/>
+    <path d="M108 139v25M210 139v25M89 169h38M191 169h38" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M82 84h54M184 84h54" stroke="#fff6d8" stroke-opacity=".8" stroke-width="3"/>
+  <g fill="#fff4c2">
+    <circle cx="95" cy="74" r="3"/><circle cx="116" cy="91" r="3"/><circle cx="220" cy="75" r="3"/><circle cx="202" cy="99" r="3"/>
+  </g>
+  <path d="m157 46 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffd65a"/>
+</svg>

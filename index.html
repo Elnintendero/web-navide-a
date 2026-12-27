@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Navideña</title>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="snow-canvas"></canvas>  
+<canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+<canvas id="christmas-items-canvas" aria-hidden="true"></canvas>
+<ul class="christmas-lights" aria-hidden="true">
+	<li></li>
+	<li></li>
+	<li></li>
+	<li></li>
+	<li></li>
+	<li></li>
+	<li></li>
+	<li></li>
+</ul>
+<nav class="navbar" aria-label="Navegación principal">
+    <a href="index.html" class="nav-link active" aria-current="page">🎄 Inicio</a>
+    <a href="juegos.html" class="nav-link">🎮 Minijuegos</a>
+    <a href="santa.html" class="nav-link">🎅 Ruta de Santa</a>
+</nav>
+<main class="card">
+        <section class="gift-section">
+            <button id="gift-btn" class="btn-festive">🎁 Abrir un deseo navideño</button>
+            <p id="wish-text" class="wish-message"></p>
+        </section>
+
+        <!-- NUEVO: Reproductor de Playlist Navideña -->
+        <section class="music-player">
+            <div class="song-info">
+                <span>🎵</span>
+                <p id="song-title">Presiona Play para escuchar música</p>
+            </div>
+            <div class="player-controls">
+                <button id="prev-btn" class="control-btn" title="Anterior">⏮️</button>
+                <button id="play-btn" class="control-btn play-btn" title="Reproducir / Pausar">▶️</button>
+                <button id="next-btn" class="control-btn" title="Siguiente">⏭️</button>
+            </div>
+            <audio id="audio-player"></audio>
+        </section>
+    </main>
+<header>
+	<span class="tree-icon">🎄</span>
+	<h1>¡Feliz Navidad!</h1>
+	<p class="subtitle">que la magia de estas fiestas  ilumine tu hogar</p>
+</header>
+<section class="animaciones-navidenas" aria-label="Animaciones navideñas">
+	<img src="gifs/arbol-navideno.gif" alt="Árbol navideño con luces que parpadean" width="240" height="250" loading="lazy" decoding="async">
+	<img src="gifs/regalos-navidenos.gif" alt="Regalos navideños con destellos" width="240" height="250" loading="lazy" decoding="async">
+</section>
+<section id="countdown-container">
+	<div id="countdown">
+		<div class="time-box">
+			<span id="days">0</span>
+			<p>Días</p>
+		</div>
+		<div class="time-box">
+			<span id="hours">0</span>
+			<p>Horas</p>
+		</div>
+		<div class="time-box">
+			<span id="minutes">0</span>
+			<p>Minutos</p>
+		</div>
+		<div class="time-box">
+			<span id="seconds">0</span>
+			<p>Segundos</p>
+		</div>
+	</div>
+	<section class="gift-section"></section>
+	<button id="gift-button">Abrir Regalo</button>
+	<p id="wish-text" class="wish-message"></p>
+</section>
+<section id="contador-anio-nuevo" class="seccion-anio-nuevo">
+  <div class="contenedor-reloj">
+    <h2>✨ Cuenta regresiva para Año Nuevo <span id="anio-objetivo"></span> ✨</h2>
+    <p id="mensaje-festivo">¡Prepárate para celebrar!</p>
+
+    <div id="reloj" class="reloj-grid">
+      <div class="caja-tiempo">
+        <span id="dias" class="numero">00</span>
+        <span class="etiqueta">Días</span>
+      </div>
+      <div class="caja-tiempo">
+        <span id="horas" class="numero">00</span>
+        <span class="etiqueta">Horas</span>
+      </div>
+      <div class="caja-tiempo">
+        <span id="minutos" class="numero">00</span>
+        <span class="etiqueta">Minutos</span>
+      </div>
+      <div class="caja-tiempo">
+        <span id="segundos" class="numero">00</span>
+        <span class="etiqueta">Segundos</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="seccion-fuegos" aria-labelledby="titulo-fuegos">
+  <h2 id="titulo-fuegos">🎆 ¡Lanza fuegos artificiales!</h2>
+  <p>Haz clic o toca el botón para ver los fuegos artificiales y escuchar su efecto de sonido.</p>
+  <button id="fireworks-button" class="boton-fuegos" type="button">🎇 Lanzar fuegos artificiales</button>
+  <span id="fireworks-status" class="estado-fuegos" aria-live="polite"></span>
+</section>
+<section class="seccion-regalos" aria-labelledby="titulo-regalos-voladores">
+  <h2 id="titulo-regalos-voladores">🎁 ¡Llueven regalos y adornos!</h2>
+  <p>Haz clic o toca el botón para llenar la pantalla de sorpresas navideñas.</p>
+  <button id="christmas-items-button" class="boton-regalos" type="button">🎄 Lanzar regalos navideños</button>
+  <span id="christmas-items-status" class="estado-fuegos" aria-live="polite"></span>
+</section>
+<section class="seccion-imagenes-anio" aria-labelledby="titulo-imagenes-anio">
+  <h2 id="titulo-imagenes-anio">🎇 Imágenes para recibir el Año Nuevo</h2>
+  <p class="descripcion-imagenes-anio">Un poco de brillo, ilusión y buenos deseos para comenzar un nuevo año.</p>
+  <div class="galeria-anio">
+    <figure class="tarjeta-imagen-anio">
+      <img src="imagenes/fuegos-artificiales.svg" alt="Destellos de colores iluminan un cielo nocturno" width="320" height="200" loading="lazy">
+      <figcaption>Una noche llena de luz</figcaption>
+    </figure>
+    <figure class="tarjeta-imagen-anio">
+      <img src="imagenes/reloj-medianoche.svg" alt="Reloj dorado marca la medianoche" width="320" height="200" loading="lazy">
+      <figcaption>La cuenta regresiva</figcaption>
+    </figure>
+    <figure class="tarjeta-imagen-anio">
+      <img src="imagenes/brindis-buenos-deseos.svg" alt="Dos copas festivas junto a estrellas y confeti" width="320" height="200" loading="lazy">
+      <figcaption>Brindis y buenos deseos</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="seccion-imagenes-anio seccion-fotos-mundo" aria-labelledby="titulo-fotos-mundo">
+  <h2 id="titulo-fotos-mundo">🌎 Festividades en otros países</h2>
+  <p class="descripcion-imagenes-anio">Fotografías reales de celebraciones de Año Nuevo en Australia y de la temporada navideña en Francia.</p>
+  <div class="galeria-anio">
+    <figure class="tarjeta-imagen-anio">
+      <img src="imagenes/festividades/sydney-new-year-harbour.jpg" alt="Fuegos artificiales sobre la Ópera y el puerto de Sídney durante la celebración de Año Nuevo" width="800" height="416" loading="lazy" decoding="async">
+      <figcaption>
+        <span>Australia · Año Nuevo en Sídney</span>
+        <span class="credito-foto">Foto: Rob Chandler · <a href="https://commons.wikimedia.org/wiki/File:New_Year%27s_Eve_on_Sydney_Harbour.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a></span>
+      </figcaption>
+    </figure>
+    <figure class="tarjeta-imagen-anio">
+      <img src="imagenes/festividades/sydney-fireworks-opera-house.jpg" alt="Fuegos artificiales iluminan el cielo sobre el puente del puerto y la Ópera de Sídney" width="800" height="421" loading="lazy" decoding="async">
+      <figcaption>
+        <span>Australia · Fuegos de Año Nuevo en Sídney</span>
+        <span class="credito-foto">Foto: Rob Chandler · <a href="https://commons.wikimedia.org/wiki/File:OperaSydney-Fuegos2006-342289398.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></span>
+      </figcaption>
+    </figure>
+    <figure class="tarjeta-imagen-anio">
+      <img src="imagenes/festividades/strasbourg-christmas-market-1.jpg" alt="Fachada de Estrasburgo decorada con luces y adornos navideños rojos y blancos" width="800" height="600" loading="lazy" decoding="async">
+      <figcaption>
+        <span>Francia · Decoración navideña en Estrasburgo</span>
+        <span class="credito-foto">Foto: francois · <a href="https://commons.wikimedia.org/wiki/File:Christmas_market,_Strasbourg_(5227383916).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></span>
+      </figcaption>
+    </figure>
+    <figure class="tarjeta-imagen-anio">
+      <img src="imagenes/festividades/strasbourg-christmas-market-2.jpg" alt="Árbol iluminado, adornos y visitantes en un mercado navideño de Estrasburgo" width="800" height="1067" loading="lazy" decoding="async">
+      <figcaption>
+        <span>Francia · Mercado navideño de Estrasburgo</span>
+        <span class="credito-foto">Foto: francois · <a href="https://commons.wikimedia.org/wiki/File:Christmas_market,_Strasbourg_(5227392460).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section class="seccion-historia" aria-labelledby="titulo-historia">
+  <h2 id="titulo-historia">⏳ Viaje en el tiempo: Navidad y Año Nuevo en la Antigüedad</h2>
+  <p class="descripcion-historia">Las fechas y costumbres cambiaban según el lugar y la época. Esta línea distingue las fiestas romanas de Año Nuevo de la celebración cristiana de Navidad, que apareció después.</p>
+
+  <ol class="linea-tiempo">
+    <li class="momento-tiempo">
+      <span class="fecha-tiempo">Antigua Babilonia</span>
+      <article class="detalle-tiempo">
+        <h3>Akitu: un año nuevo en primavera</h3>
+        <p>El festival babilónico Akitu marcaba la renovación del año en primavera, con ceremonias religiosas vinculadas a sus dioses y al orden del reino. No se celebraba el 1 de enero.</p>
+      </article>
+    </li>
+    <li class="momento-tiempo">
+      <span class="fecha-tiempo">153 a. C. · Roma</span>
+      <article class="detalle-tiempo">
+        <h3>Enero pasa a iniciar el año consular</h3>
+        <p>Los cónsules romanos comenzaron a asumir sus cargos el 1 de enero. La fecha quedó asociada al comienzo del año civil romano.</p>
+      </article>
+    </li>
+    <li class="momento-tiempo">
+      <span class="fecha-tiempo">Diciembre · Roma</span>
+      <article class="detalle-tiempo">
+        <h3>Las Saturnales</h3>
+        <p>En honor a Saturno, se compartían banquetes, regalos y bromas, y se relajaban algunas normas sociales. Eran una fiesta romana distinta de la Navidad cristiana.</p>
+      </article>
+    </li>
+    <li class="momento-tiempo">
+      <span class="fecha-tiempo">1 de enero · Roma</span>
+      <article class="detalle-tiempo">
+        <h3>Las Kalendas de enero</h3>
+        <p>El comienzo del año se vinculaba a Jano, dios de los comienzos. Las personas intercambiaban buenos deseos y pequeños regalos para atraer fortuna.</p>
+      </article>
+    </li>
+    <li class="momento-tiempo">
+      <span class="fecha-tiempo">336 d. C. · Roma</span>
+      <article class="detalle-tiempo">
+        <h3>Una de las primeras menciones de Navidad</h3>
+        <p>Un registro romano de esta época menciona la celebración cristiana de Navidad el 25 de diciembre. Es una referencia temprana de la fecha, no una prueba del día exacto del nacimiento de Jesús ni de una costumbre igual en todo el Imperio.</p>
+      </article>
+    </li>
+  </ol>
+  <nav class="fuentes-historia" aria-label="Fuentes para conocer las celebraciones antiguas">
+    <a href="https://www.britannica.com/topic/Akitu" target="_blank" rel="noopener noreferrer">Britannica: Akitu</a>
+    <a href="https://www.britannica.com/topic/Saturnalia-Roman-festival" target="_blank" rel="noopener noreferrer">Britannica: Saturnales</a>
+    <a href="https://www.britannica.com/topic/Christmas" target="_blank" rel="noopener noreferrer">Britannica: historia de la Navidad</a>
+  </nav>
+</section>
+<section class="seccion-seguridad" aria-labelledby="titulo-seguridad">
+  <h2 id="titulo-seguridad">🎆 Año Nuevo seguro para todos</h2>
+  <p class="descripcion-seguridad">Planifica con tiempo y adapta estas ideas a cada persona y mascota. Mantén a niños y animales lejos de los fuegos artificiales y de sus restos.</p>
+
+  <div class="consejos-seguridad">
+    <article class="consejo-seguridad">
+      <h3>🐶 Para los perros</h3>
+      <ul>
+        <li>Prepara un refugio interior conocido; cierra puertas, ventanas y cortinas. Puedes poner música o televisión a volumen moderado.</li>
+        <li>Pasea antes de que empiecen los ruidos. Después, sal solo con correa y placa de identificación; verifica que el microchip tenga tus datos actuales.</li>
+        <li>Acompáñalo con calma. No lo castigues ni lo obligues a salir de su escondite; no lo lleves a espectáculos ni lo dejes atado afuera.</li>
+        <li>No le des medicamentos humanos ni calmantes sin indicación veterinaria. Si el miedo es intenso, consulta al veterinario con anticipación.</li>
+      </ul>
+    </article>
+
+    <article class="consejo-seguridad">
+      <h3>🧒 Para niños y niñas</h3>
+      <ul>
+        <li>Que estén siempre con una persona adulta responsable. En lugares concurridos, acuerden un punto de encuentro y cómo pedir ayuda si se separan.</li>
+        <li>Mantén distancia de fuegos artificiales, velas, parrillas, calles y piscinas. No permitas que enciendan o recojan fuegos artificiales, bengalas o artefactos fallidos.</li>
+        <li>Anticipa los horarios y el ruido; ofrece un lugar tranquilo para descansar si se sienten incómodos o asustados.</li>
+      </ul>
+    </article>
+
+    <article class="consejo-seguridad">
+      <h3>🌈 Para niños y jóvenes autistas</h3>
+      <ul>
+        <li>Pregunta qué les ayuda y acuerden un plan antes de la celebración: horarios, ruidos posibles, persona de apoyo y opción para retirarse. Usa apoyos visuales o mensajes claros si les sirven.</li>
+        <li>Ofrece un espacio tranquilo y auriculares protectores solo si los prefieren y son seguros en ese momento. Reduce luces, ruido y aglomeraciones cuando sea posible.</li>
+        <li>No les obligues a acercarse a los fuegos artificiales ni a soportar sonidos que les angustien. Si se sienten sobrepasados, baja los estímulos, habla con calma y dales tiempo y espacio.</li>
+        <li>Respeta sus formas de autorregularse y no les toques sin permiso. Cada persona es diferente: acuerda con ella qué apoyo quiere recibir.</li>
+      </ul>
+    </article>
+  </div>
+
+  <p class="nota-seguridad">Si ocurre una lesión o una situación de peligro, aléjense del riesgo y pidan ayuda de emergencia local. Consulta siempre la normativa de tu zona.</p>
+  <nav class="fuentes-seguridad" aria-label="Fuentes de recomendaciones de seguridad">
+    <a href="https://www.rspca.org.uk/adviceandwelfare/fireworks/pets" target="_blank" rel="noopener noreferrer">RSPCA: mascotas y fuegos artificiales (inglés)</a>
+    <a href="https://www.cpsc.gov/es/Safety-Education/Safety-Education-Centers/Fireworks" target="_blank" rel="noopener noreferrer">CPSC: seguridad con fuegos artificiales</a>
+    <a href="https://www.autism.org.uk/advice-and-guidance/about-autism/sensory-processing" target="_blank" rel="noopener noreferrer">National Autistic Society: procesamiento sensorial (inglés)</a>
+  </nav>
+</section>
+<section class="seccion-celebracion" aria-labelledby="titulo-celebracion">
+  <h2 id="titulo-celebracion">🎉 Cábalas, tragos y juegos para Año Nuevo</h2>
+  <p class="descripcion-celebracion">Ideas sencillas para celebrar en familia: adapta las actividades a las edades y preferencias de quienes participan.</p>
+
+  <div class="ideas-celebracion">
+    <article class="idea-celebracion">
+      <h3>🍀 Cábalas populares</h3>
+      <ul>
+        <li>Usar una prenda amarilla para atraer prosperidad o roja para el amor.</li>
+        <li>Guardar unas lentejas como símbolo de abundancia, o dar una vuelta con una maleta dentro de casa para desear viajes.</li>
+        <li>Compartir 12 uvas al llegar la medianoche. Para niños pequeños, mejor cambiar esta tradición por 12 deseos dibujados; si comen uvas, córtalas en cuartos a lo largo y supervísalos.</li>
+      </ul>
+      <p class="nota-cabala">Son tradiciones simbólicas, no promesas: elige solo las que les diviertan.</p>
+    </article>
+
+    <article class="idea-celebracion">
+      <h3>🥤 Bebidas para brindar</h3>
+      <p><strong>Adultos (+18):</strong> mezcla 45 ml de ron, 15 ml de jugo de limón, menta y agua con gas; sirve con hielo.</p>
+      <p><strong>Sin alcohol, para todos:</strong> combina jugo de naranja con agua fría o con gas y un poco de frutilla licuada. Sirve en vasos irrompibles para niños pequeños.</p>
+      <p class="nota-cabala">No sirvas alcohol a menores; ofrece agua, revisa posibles alergias y no conduzcas si has bebido.</p>
+    </article>
+
+    <article class="idea-celebracion">
+      <h3>🎲 Juegos para compartir</h3>
+      <ul>
+        <li><strong>Niños:</strong> bingo de estrellas, música y buenos deseos; usa fichas grandes y juega con supervisión adulta.</li>
+        <li><strong>Todas las edades:</strong> mímica de recuerdos favoritos del año; también se pueden dibujar para que todos participen.</li>
+        <li><strong>Adultos:</strong> trivia musical del año o adivinar canciones por unos segundos.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+<section class="seccion-musica" aria-labelledby="titulo-musica">
+  <h2 id="titulo-musica">🇨🇱 Música chilena para recibir el Año Nuevo</h2>
+  <p class="descripcion-musica">Desde el clásico de medianoche hasta la cumbia y las cuecas, elige qué poner para celebrar. Los enlaces abren búsquedas en plataformas de música.</p>
+
+  <div class="opciones-musica">
+    <article class="opcion-musica">
+      <h3>🥂 El clásico de medianoche</h3>
+      <p><strong>“Un año más”</strong>, en la versión de La Sonora de Tommy Rey, es una canción emblemática de las celebraciones de Año Nuevo en Chile.</p>
+      <a href="https://www.youtube.com/results?search_query=Un+a%C3%B1o+m%C3%A1s+La+Sonora+de+Tommy+Rey" target="_blank" rel="noopener noreferrer">Buscar en YouTube</a>
+      <a href="https://open.spotify.com/search/Un%20a%C3%B1o%20m%C3%A1s%20La%20Sonora%20de%20Tommy%20Rey" target="_blank" rel="noopener noreferrer">Buscar en Spotify</a>
+    </article>
+
+    <article class="opcion-musica">
+      <h3>💃 Cumbia chilena para bailar</h3>
+      <p>Arma una tanda bailable con clásicos de La Sonora Palacios, La Sonora de Tommy Rey y Los Vikings 5.</p>
+      <a href="https://www.youtube.com/results?search_query=cumbia+chilena+Sonora+Palacios+Tommy+Rey+Vikings+5" target="_blank" rel="noopener noreferrer">Buscar en YouTube</a>
+      <a href="https://open.spotify.com/search/cumbia%20chilena%20Sonora%20Palacios%20Tommy%20Rey%20Vikings%205" target="_blank" rel="noopener noreferrer">Buscar en Spotify</a>
+    </article>
+
+    <article class="opcion-musica">
+      <h3>🎶 Cuecas para compartir</h3>
+      <p>Agrega cuecas y música folclórica chilena para una celebración con ritmo y tradición.</p>
+      <a href="https://www.youtube.com/results?search_query=cuecas+chilenas+tradicionales" target="_blank" rel="noopener noreferrer">Buscar en YouTube</a>
+      <a href="https://open.spotify.com/search/cuecas%20chilenas%20tradicionales" target="_blank" rel="noopener noreferrer">Buscar en Spotify</a>
+    </article>
+  </div>
+</section>
+<section class="seccion-video">
+  <h2>🎥 Noticias que marcaron Chile en 2026</h2>
+  <p class="descripcion-video">Un repaso del año publicado por UChileTV y SÚBELA. Es una selección editorial, no un ranking oficial de las noticias más vistas.</p>
+  <div class="video-responsive">
+    <iframe
+      id="resumen-video"
+      data-src="https://www.youtube-nocookie.com/embed/GvOdNJH1FJw"
+      title="Resumen de noticias de Chile 2026 - UChileTV y SÚBELA"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <p id="aviso-video-local" class="aviso-video-local" hidden>Para ver el video integrado, abre la página con una dirección HTTP o HTTPS. También puedes abrirlo directamente en YouTube.</p>
+  <a class="enlace-video" href="https://www.youtube.com/watch?v=GvOdNJH1FJw" target="_blank" rel="noopener noreferrer">Ver el video en YouTube</a>
+</section>
+<script src="script.js"></script>
+</body>
+</html>

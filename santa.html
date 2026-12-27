@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruta de Santa Claus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <ul class="christmas-lights">
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-link">🎄 Inicio</a>
+        <a href="juegos.html" class="nav-link">🎮 Minijuegos</a>
+        <a href="santa.html" class="nav-link active">🎅 Ruta de Santa</a>
+    </nav>
+
+    <main class="card card-wide">
+        <header>
+            <div id="auto-status" class="status-badge">Cargando estado de Santa...</div>
+            <h1>🎅 El Viaje de Santa</h1>
+            <p class="subtitle">Descubre qué hace Santa antes, durante y después de Navidad</p>
+        </header>
+
+        <!-- Selector de las 3 etapas -->
+        <div class="tabs">
+            <button id="btn-pre" class="tab-btn" onclick="setStage('pre')">🛠️ La Previa</button>
+            <button id="btn-live" class="tab-btn" onclick="setStage('live')">🛷 El Recorrido</button>
+            <button id="btn-post" class="tab-btn" onclick="setStage('post')">☕ Post-Recorrido</button>
+        </div>
+
+        <!-- ETAPA 1: LA PREVIA -->
+        <section id="stage-pre" class="hidden">
+            <h3>🏭 Preparativos en el Polo Norte</h3>
+            <p style="margin-top:8px; color:#ddd;">Los duendes y renos trabajan sin parar para tener todo listo:</p>
+            <ul class="checklist">
+                <li>✅ Revisando cartas y actualizando la lista de niños buenos.</li>
+                <li>✅ Envolviendo millones de juguetes en el taller central.</li>
+                <li>✅ Alimentando a Rodolfo y los 8 renos con zanahorias mágicas.</li>
+                <li>🔄 Pulido final del trineo y carga del saco mágico.</li>
+            </ul>
+        </section>
+
+        <!-- ETAPA 2: EL RECORRIDO -->
+        <section id="stage-live" class="hidden">
+            <h3>🌍 Ruta Mágica por el Mundo</h3>
+            <div class="route-track" id="route-track">
+                <div class="route-line">
+                    <div id="route-progress" class="route-progress"></div>
+                </div>
+                <div class="stop-node" data-step="0"><div class="stop-dot">❄️</div><span class="stop-label">Polo Norte</span></div>
+                <div class="stop-node" data-step="1"><div class="stop-dot">🗼</div><span class="stop-label">Tokio</span></div>
+                <div class="stop-node" data-step="2"><div class="stop-dot">🏰</div><span class="stop-label">Londres</span></div>
+                <div class="stop-node" data-step="3"><div class="stop-dot">🗽</div><span class="stop-label">N. York</span></div>
+                <div class="stop-node" data-step="4"><div class="stop-dot">🏔️</div><span class="stop-label">Santiago</span></div>
+                <div class="stop-node" data-step="5"><div class="stop-dot">🏠</div><span class="stop-label">Polo Norte</span></div>
+            </div>
+
+            <div class="santa-stats">
+                <div class="time-box">
+                    <span id="stat-gifts">0M</span>
+                    <small>Regalos</small>
+                </div>
+                <div class="time-box">
+                    <span id="stat-cookies">0</span>
+                    <small>Galletas 🍪</small>
+                </div>
+                <div class="time-box">
+                    <span id="stat-city">Polo Norte</span>
+                    <small>Parada actual</small>
+                </div>
+            </div>
+
+            <button id="simulate-btn" class="btn-festive">🛷 Simular vuelo de Santa</button>
+        </section>
+
+        <!-- ETAPA 3: POST-RECORRIDO -->
+        <section id="stage-post" class="hidden">
+            <h3>🎉 ¡Misión Cumplida!</h3>
+            <p style="margin-top:8px; color:#ddd;">Santa ya regresó sano y salvo al Polo Norte tras dar la vuelta al mundo.</p>
+            <div class="santa-stats">
+                <div class="time-box">
+                    <span>2.100M</span>
+                    <small>Regalos entregados</small>
+                </div>
+                <div class="time-box">
+                    <span>510M</span>
+                    <small>Km volados</small>
+                </div>
+                <div class="time-box">
+                    <span>100%</span>
+                    <small>Renos felices 🦌</small>
+                </div>
+            </div>
+            <ul class="checklist">
+                <li>☕ Santa está descansando junto a la chimenea con la Sra. Claus.</li>
+                <li>🦌 Los renos disfrutan de unas merecidas vacaciones en la nieve.</li>
+                <li>📝 Los duendes ya guardaron el trineo hasta la próxima Navidad.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="snow.js"></script>
+    <script src="santa.js"></script>
+</body>
+</html>
